@@ -11,7 +11,7 @@
   },
   "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "bush-buddies-media" }],
 "vars": {
-    "ACCESS_AUD": "ACCESS-APPLICATION-AUD-TAG",
+    "ACCESS_AUD": "bushbuddy",
     "ACCESS_TEAM": "YOUR-ZERO-TRUST-TEAM-NAME",
     "DISCORD_CLIENT_ID": "1581058240173834302",
     "FIREBASE_PROJECT_ID": "bushbuddies-32909",
