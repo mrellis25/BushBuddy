@@ -1,0 +1,67 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Role ranks, mirrored in src/lib/roles.js
+    function role() {
+      return exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        ? get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role : 'none';
+    }
+    function rank() {
+      return {'suspended': -2, 'denied': -1, 'pending': 0, 'member': 1, 'moderator': 2, 'admin': 3, 'owner': 4, 'none': -9}[role()];
+    }
+    function signedIn() { return request.auth != null; }
+    function isMember() { return signedIn() && rank() >= 1; }
+    function isMod() { return signedIn() && rank() >= 2; }
+    function isAdmin() { return signedIn() && rank() >= 3; }
+    function isOwner() { return signedIn() && rank() >= 4; }
+    function onlyChanges(keys) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys); }
+
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isMember());
+      // First sign-in: never owner, never above member, and member only when approval is switched off.
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.uid == uid
+        && (request.resource.data.role == 'pending'
+          || (request.resource.data.role == 'member'
+              && get(/databases/$(database)/documents/siteConfig/settings).data.approvalRequired == false));
+      allow update: if signedIn() && (
+        // own profile, never role
+        (request.auth.uid == uid && rank() >= 0 && onlyChanges(['displayName', 'favourite', 'timezone', 'bio', 'avatarUrl']))
+        // moderators decide join requests only
+        || (isMod() && resource.data.role == 'pending' && onlyChanges(['role'])
+            && request.resource.data.role in ['member', 'denied']));
+      // Promotions, demotions, suspensions and deletions go through the owner console Worker.
+      allow delete: if false;
+
+      match /private/account {
+        allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+        allow create: if signedIn() && request.auth.uid == uid;
+        allow update, delete: if false;
+      }
+    }
+
+    match /checkIns/{uid} {
+      allow read: if isMember();
+      allow create, update: if isMember() && request.auth.uid == uid && request.resource.data.uid == uid;
+      allow delete: if isMember() && (request.auth.uid == uid || isMod());
+    }
+
+    match /mapZones/{id} {
+      allow read: if isMember();
+      allow write: if isMod();
+    }
+
+    match /siteConfig/settings {
+      allow read: if true; // needed on the login screen for name, logo and approval rule
+      allow write: if isOwner() || (isAdmin() && onlyChanges(['announcement', 'inviteUrl', 'approvalRequired']));
+    }
+    match /siteConfig/private {
+      allow read: if isMember();
+      allow write: if isAdmin();
+    }
+
+    // Written only by the Workers
+    match /discordLinks/{id} { allow read, write: if false; }
+    match /auditLog/{id} { allow read, write: if false; }
+  }
+}

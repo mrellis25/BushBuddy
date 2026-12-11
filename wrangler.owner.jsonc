@@ -1,0 +1,22 @@
+{
+  // Owner console. Deploy with: npm run deploy:owner
+  // Put this hostname behind Cloudflare Access (Zero Trust > Access > Applications) before using it.
+  "name": "bush-buddies-owner",
+  "main": "worker/owner.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist/owner",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "bush-buddies-media" }],
+  "vars": {
+    "FIREBASE_PROJECT_ID": "YOUR_FIREBASE_PROJECT_ID",
+    "DISCORD_CLIENT_ID": "YOUR_DISCORD_CLIENT_ID",
+    "PUBLIC_ORIGIN": "https://YOUR-MAIN-DOMAIN",
+    "ACCESS_TEAM": "YOUR-ZERO-TRUST-TEAM-NAME",
+    "ACCESS_AUD": "ACCESS-APPLICATION-AUD-TAG"
+  }
+  // Secrets (wrangler secret put -c wrangler.owner.jsonc): DISCORD_CLIENT_SECRET, FIREBASE_SERVICE_ACCOUNT, FIREBASE_API_KEY
+}
