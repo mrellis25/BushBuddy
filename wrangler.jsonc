@@ -10,10 +10,19 @@
     "run_worker_first": ["/api/*", "/media/*"]
   },
   "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "bush-buddies-media" }],
-  "vars": {
-    "FIREBASE_PROJECT_ID": "bushbuddies-32909",
-    "DISCORD_CLIENT_ID": "YOUR_DISCORD_CLIENT_ID"
-  }
+"vars": {
+    "ACCESS_AUD": "ACCESS-APPLICATION-AUD-TAG",
+    "ACCESS_TEAM": "YOUR-ZERO-TRUST-TEAM-NAME",
+    "DISCORD_CLIENT_ID": "YOUR_DISCORD_CLIENT_ID",
+    "FIREBASE_PROJECT_ID": "YOUR_FIREBASE_PROJECT_ID",
+    "PUBLIC_ORIGIN": "https://YOUR-MAIN-DOMAIN",
+    "VITE_FIREBASE_API_KEY": "AIzaSyBI0x_OJpPZXV5c7wDc4NVnUL6luS5qwXs",
+    "VITE_FIREBASE_APP_ID": "1:127000996884:web:523b7d3b05c4b57bc2cb01",
+    "VITE_FIREBASE_AUTH_DOMAIN": "bushbuddies-32909.firebaseapp.com",
+    "VITE_FIREBASE_PROJECT_ID": "bushbuddies-32909"
+  },
+  // ...
+}
   // Secrets (wrangler secret put): DISCORD_CLIENT_SECRET, FIREBASE_SERVICE_ACCOUNT
   // Add your domain under "routes" or attach it in the dashboard: Workers > bush-buddies > Settings > Domains.
 }
