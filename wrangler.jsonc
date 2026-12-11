@@ -11,7 +11,7 @@
   },
   "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "bush-buddies-media" }],
   "vars": {
-    "FIREBASE_PROJECT_ID": "YOUR_FIREBASE_PROJECT_ID",
+    "FIREBASE_PROJECT_ID": "bushbuddies-32909",
     "DISCORD_CLIENT_ID": "YOUR_DISCORD_CLIENT_ID"
   }
   // Secrets (wrangler secret put): DISCORD_CLIENT_SECRET, FIREBASE_SERVICE_ACCOUNT
