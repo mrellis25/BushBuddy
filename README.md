@@ -67,3 +67,4 @@ tests/              worker.test.js
 firestore.rules     security rules
 wrangler.jsonc  wrangler.owner.jsonc
 ```
+
