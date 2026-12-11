@@ -1,6 +1,6 @@
 {
   // Member site. Deploy with: npm run deploy
-  "name": "bush-buddies",
+  "name": "bushbuddy",
   "main": "worker/app.js",
   "compatibility_date": "2026-12-01",
   "assets": {
